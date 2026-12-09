@@ -2,8 +2,13 @@ version: 0.0
 os: linux
 files:
   - source: /
-    destination: /tmp/codedeploy-nodejspromocampaign
+    destination: /home/nodejspromocampaign
 file_exists_behavior: OVERWRITE
+permissions:
+  - object: /home/nodejspromocampaign
+    pattern: "**"
+    owner: nodejspromocampaign
+    group: nodejspromocampaign
 hooks:
   ApplicationStart:
     - location: scripts/deploy.sh
